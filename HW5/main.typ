@@ -1,0 +1,5 @@
+These analyses are for concepts I actually briefly covered in my parallel programming class (such as contiguity). In fact, many of the assignments in class where I've had to manually calculate things such as stride, coalescibility, tilability, unrollability, etc. in kernels likely can be determined with a static analysis. I believe there's likely a huge lack of optimization opportunities in the GPU space like this.
+
+A bug with these type of analyses would spell a cataclysmic hit to performance, however. So it's crucial these are correct. I noticed that the XeGPU contiguity analysis was generated with Claude. This raises a concern about the correctness of the analysis, especially with how large it is. Even some of the comments made by the author to reviewers seem to be AI generated. How much of this was driven by someone knowledgeable in contiguity? The approval came from a reviewer who admitted they didn't even look at all of the code!
+
+I am working on VeIR's dominance analyses. It'd be interesting, someday, to try and implement verified versions of these analyses, to see if they're truly sound as written.
